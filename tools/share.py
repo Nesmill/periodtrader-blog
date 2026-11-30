@@ -48,7 +48,8 @@ def x_weight(s: str) -> int:
 
 def validate(slug: str, texts: dict) -> list[str]:
     errs = []
-    allowed = {"www.periodtrader.com", f"www.periodtrader.com/blog/{slug}", "www.periodtrader.com/blog"}
+    allowed = {"www.periodtrader.com", f"www.periodtrader.com/blog/{slug}", "www.periodtrader.com/blog",
+               f"www.periodtrader.com/blog/{slug}?lang=es", "www.periodtrader.com/blog?lang=es"}
     for k in ("x", "threads", "ig", "discord"):
         s = texts.get(k)
         if not isinstance(s, str) or not s.strip():
@@ -59,10 +60,21 @@ def validate(slug: str, texts: dict) -> list[str]:
             errs.append(f"{k}: links not allowed {bad}")
         if "www.periodtrader.com" not in s.lower():
             errs.append(f"{k}: missing www.PeriodTrader.com address")
-        if "Not financial advice" not in s:
-            errs.append(f"{k}: missing 'Not financial advice'")
-        if not re.search(r"(?i)comment\W+TRADER", s):
-            errs.append(f"{k}: missing 'Comment TRADER' call to action")
+        if k == "discord":  # Discord announcement is the Spanish edition (Nestor, Oct 20 2026)
+            if not re.search(r"(?i)no es asesor[ií]a financiera", s):
+                errs.append("discord: missing 'No es asesoría financiera'")
+            if not re.search(r"(?i)comenta\W+TRADER", s):
+                errs.append("discord: missing 'Comenta TRADER' call to action")
+            if f"periodtrader.com/blog/{slug}?lang=es" not in s.lower():
+                errs.append("discord: must link the Spanish page (www.PeriodTrader.com/blog/<slug>?lang=es)")
+            for pat in (r"pod[eé]s", r"ten[eé]s", r"sos", r"quer[eé]s", r"mir[aá]"):
+                if re.search(pat, s.lower()):
+                    errs.append("discord: voseo, use tuteo")
+        else:
+            if "Not financial advice" not in s:
+                errs.append(f"{k}: missing 'Not financial advice'")
+            if not re.search(r"(?i)comment\W+TRADER", s):
+                errs.append(f"{k}: missing 'Comment TRADER' call to action")
         for w in ("Claude", "AI"):
             if re.search(rf"(?<![#\w]){w}\b", s):
                 errs.append(f"{k}: '{w}' must be a hashtag (#{w})")
@@ -120,6 +132,22 @@ def buffer_post(m, org, service: str, text: str, image_url: str, alt: str) -> di
     return {"id": p.get("id"), "status": p.get("status"), "channel": ch["id"]}
 
 
+def discord_payload(meta: dict, texts: dict, url_es: str, og_es: str) -> dict:
+    """Spanish edition: Spanish title/summary, ?lang=es link, Spanish preview card."""
+    return {
+        "content": texts["discord"],
+        "embeds": [{
+            "title": meta["title"]["es"][:256],
+            "url": url_es,
+            "description": meta["summary"]["es"][:1000],
+            "color": BRAND_GREEN,
+            "image": {"url": og_es},
+            "footer": {"text": "Blog de Period Trader · Español"},
+        }],
+        "allowed_mentions": {"parse": []},
+    }
+
+
 def cmd_check(a) -> int:
     _, _, texts, _, _ = load(a.slug)
     errs = validate(a.slug, texts)
@@ -143,8 +171,10 @@ def cmd_share(a) -> int:
     post_url = f"{SITE}/blog/{a.slug}"
     card = f"{RAW}/posts/{a.slug}/card.png"
     og = f"{RAW}/posts/{a.slug}/og.png"
+    og_es = f"{RAW}/posts/{a.slug}/og-es.png"
+    post_url_es = f"{post_url}?lang=es"
     # The link and the image must be live before anything is shared.
-    for u in (post_url, card, og):
+    for u in (post_url, post_url_es, card, og, og_es):
         if not http_ok(u):
             print(f"REFUSED: {u} is not serving 200 yet")
             return 2
@@ -189,18 +219,8 @@ def cmd_share(a) -> int:
             sys.path.insert(0, str(DISCORD))
             import dapi  # noqa: E402
 
-            msg = dapi.api("POST", f"/channels/{ANNOUNCEMENTS}/messages", {
-                "content": texts["discord"],
-                "embeds": [{
-                    "title": meta["title"]["en"][:256],
-                    "url": post_url,
-                    "description": meta["summary"]["en"][:1000],
-                    "color": BRAND_GREEN,
-                    "image": {"url": og},
-                    "footer": {"text": "Period Trader Blog · EN / ES"},
-                }],
-                "allowed_mentions": {"parse": []},
-            }, reason="Blog post announcement")
+            msg = dapi.api("POST", f"/channels/{ANNOUNCEMENTS}/messages",
+                           discord_payload(meta, texts, post_url_es, og_es), reason="Blog post announcement")
             shared["discord"] = {"id": msg["id"], "channel": ANNOUNCEMENTS,
                                  "url": f"https://discord.com/channels/{dapi.GUILD}/{ANNOUNCEMENTS}/{msg['id']}",
                                  "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}

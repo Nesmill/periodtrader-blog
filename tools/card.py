@@ -153,7 +153,18 @@ def render(meta: dict, out_dir: Path) -> list[Path]:
     im.save(p, optimize=True)
     out.append(p)
 
-    # ---- 1200x630 link preview
+    # ---- 1200x630 link previews (og.png English, og-es.png Spanish)
+    for lang in ("en", "es"):
+        out.append(_og(meta, out_dir, lang, accent, LABEL_ES[meta["category"]] if lang == "es" else label))
+    return out
+
+
+LABEL_ES = {"news": "NOTICIAS DEL MERCADO", "education": "INVESTIGACIÓN DE ESTRATEGIAS",
+            "product": "NOVEDADES", "tutorial": "TUTORIAL"}
+
+
+def _og(meta: dict, out_dir: Path, lang: str, accent, label: str) -> Path:
+    title = meta["title"][lang]
     W, H, M = 1200, 630, 64
     im = background(W, H, accent)
     d = ImageDraw.Draw(im)
@@ -168,10 +179,9 @@ def render(meta: dict, out_dir: Path) -> list[Path]:
         d.text((M, y), line, font=tf, fill=FG)
         y += int(ts * 1.12)
     d.text((M, H - M - 30), "periodtrader.com/blog", font=font(800, 26), fill=GOOD)
-    p = out_dir / "og.png"
+    p = out_dir / ("og.png" if lang == "en" else "og-es.png")
     im.save(p, optimize=True)
-    out.append(p)
-    return out
+    return p
 
 
 def main() -> int:
