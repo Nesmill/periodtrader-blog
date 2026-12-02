@@ -2,6 +2,31 @@
   "version": 1,
   "posts": [
     {
+      "slug": "lookahead-survivorship-bias",
+      "date": "2026-12-02",
+      "category": "education",
+      "title": {
+        "en": "Look-Ahead and Survivorship Bias: How a Backtest Cheats Without You Noticing",
+        "es": "Sesgo de anticipación y de supervivencia: cómo un backtest hace trampa sin que lo notes"
+      },
+      "summary": {
+        "en": "In our simulation, a rule with no real edge won 70% of its trades just by entering one bar too early. How look-ahead and survivorship bias fake an edge in backtests, and how to catch both.",
+        "es": "En nuestra simulación, una regla sin ventaja real ganó el 70% de sus operaciones solo por entrar una vela antes de tiempo. Cómo los sesgos de anticipación y de supervivencia fingen una ventaja en los backtests, y cómo detectar ambos."
+      },
+      "tags": [
+        "backtesting",
+        "look-ahead-bias",
+        "survivorship-bias",
+        "repainting",
+        "strategy-research"
+      ],
+      "readMinutes": {
+        "en": 7,
+        "es": 7
+      },
+      "og": true
+    },
+    {
       "slug": "weekly-recap-huang-returns-tariffs-pce",
       "date": "2026-11-30",
       "category": "news",
