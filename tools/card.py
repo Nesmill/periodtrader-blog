@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deterministic branded cards for a blog post (no generated imagery, no fake charts).
 
-  posts/<slug>/card.png  1080x1350  Instagram feed card (also X/Threads image)
+  posts/<slug>/card-es.png, card.png  1080x1350  feed cards, Spanish (first slide) and English (X/Threads/IG)
   posts/<slug>/og.png    1200x630   link preview (og:image / twitter:image)
 
 Usage: python tools/card.py <slug>   (publish runs this automatically)
@@ -120,38 +120,116 @@ def logo(im, xy, height):
     return w
 
 
-def render(meta: dict, out_dir: Path) -> list[Path]:
-    accent, label = CAT[meta["category"]]
-    title = meta["title"]["en"]
-    summary = meta["summary"]["en"]
-    out = []
+MES3 = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+COPY = {"en": {"inside": "IN THIS ARTICLE", "read": "Read the full article", "tag": "English · Español"},
+        "es": {"inside": "EN ESTE ARTÍCULO", "read": "Lee el artículo completo", "tag": "Español · English"}}
 
-    # ---- 1080x1350 feed card
+
+def nice_date(iso: str, lang: str) -> str:
+    y, m, d = (int(x) for x in iso[:10].split("-"))
+    return f"{d} {MES3[m - 1]} {y}" if lang == "es" else f"{MON3[m - 1]} {d}, {y}"
+
+
+def split_title(title: str) -> tuple[str, str]:
+    """'Weekly Recap, Nov 30-Dec 4, 2026: Crypto Warning Sinks Bitcoin' -> (series line, headline)."""
+    head, sep, rest = title.partition(": ")
+    if sep and 6 <= len(head) <= 48 and len(rest) >= 12:
+        return head, rest[0].upper() + rest[1:]
+    return "", title
+
+
+def points(meta: dict, lang: str) -> list[str]:
+    """Optional meta.card.points[lang] (2-4 short lines); else the summary's sentences."""
+    custom = ((meta.get("card") or {}).get("points") or {}).get(lang)
+    if isinstance(custom, list) and custom:
+        return [str(x).strip() for x in custom if str(x).strip()][:4]
+    out = []
+    text = meta["summary"][lang].strip().replace("EE. UU.", "EE.⁠UU⁠")
+    for sent in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡0-9])", text):
+        sent = re.sub(r"^(Plus|Además|Also|También)\s*[:,]?\s*", "", sent).strip()
+        if sent:
+            out.append((sent[0].upper() + sent[1:]).replace("EE.⁠UU⁠", "EE. UU."))
+    return out[:3]
+
+
+def bullet(draw, text, f, width, max_lines):
+    lines = wrap(draw, text, f, width)
+    if len(lines) > max_lines:
+        lines = lines[:max_lines]
+        lines[-1] = lines[-1].rstrip(".,;:") + "…"
+        while draw.textlength(lines[-1], font=f) > width and " " in lines[-1]:
+            lines[-1] = lines[-1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+    return lines
+
+
+def feed_card(meta: dict, out_dir: Path, lang: str, accent, label: str) -> Path:
+    """1080x1350 feed card: series line + short headline + 'in this article' points (one card per language)."""
+    c = COPY[lang]
+    hook = ((meta.get("card") or {}).get("hook") or {}).get(lang)
+    series, headline = split_title(meta["title"][lang])
+    if hook:
+        headline = hook
     W, H, M = 1080, 1350, 84
     im = background(W, H, accent)
     d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 10], fill=accent)
     lw = logo(im, (M, M), 58)
     d.text((M + lw + 18, M + 9), "Period Trader", font=font(800, 34), fill=FG)
-    top = chip(d, (M, 300), label, accent, 24)[3] + 44
-    tf, tl, ts = fit_title(d, title, W - 2 * M, 5, [92, 84, 76, 68, 60])
-    y = top
+    df = font(600, 28)
+    date = nice_date(meta["date"], lang)
+    d.text((W - M - d.textlength(date, font=df), M + 14), date, font=df, fill=MUTED)
+    y = chip(d, (M, 214), label, accent, 24)[3] + 40
+    if series:
+        sf = font(600, 34)
+        for line in wrap(d, series, sf, W - 2 * M)[:1]:
+            d.text((M, y), line, font=sf, fill=accent)
+        y += 58
+    foot_top = H - 190
+    pts = points(meta, lang)
+    for sizes, max_pts, psize, plines in (([92, 84], 3, 40, 4), ([92, 84, 76], 3, 36, 5), ([84, 76, 68], 3, 34, 5),
+                                          ([76, 68, 60], 3, 32, 5), ([68, 60, 56], 3, 30, 5), ([60, 56, 52, 48], 3, 30, 4)):
+        tf, tl, ts = fit_title(d, headline, W - 2 * M, 5 if sizes[-1] <= 60 else 4, sizes)
+        pf = font(400, psize)
+        rows = [bullet(d, p, pf, W - 2 * M - 40 - 34 - 40, plines) for p in pts[:max_pts]]
+        lh = int(psize * 1.36)
+        panel_h = 40 + 24 + 30 + sum(len(r) * lh + 22 for r in rows) + 18
+        title_h = len(tl) * int(ts * 1.1)
+        spare = foot_top - 34 - (y + title_h + 44 + panel_h)
+        if spare >= 0 and not tl[-1].endswith("…") and not any(r[-1].endswith("…") for r in rows):
+            break
+    spare = max(0, spare)
+    y += min(spare, 240) // 3
     for line in tl:
         d.text((M, y), line, font=tf, fill=FG)
-        y += int(ts * 1.12)
-    y += 34
-    sf = font(400, 34)
-    for line in clip_lines(d, summary, sf, W - 2 * M, 4):
-        d.text((M, y), line, font=sf, fill=MUTED)
-        y += 48
-    d.line([(M, H - 190), (W - M, H - 190)], fill=LINE, width=2)
-    d.text((M, H - 150), "Read the full article", font=font(600, 32), fill=FG)
+        y += int(ts * 1.1)
+    y += 44 + min(spare, 240) // 3
+    d.rounded_rectangle([M, y, W - M, y + panel_h], radius=22, fill=PANEL, outline=LINE, width=2)
+    py = y + 40
+    d.text((M + 40, py), c["inside"], font=font(800, 24), fill=MUTED)
+    py += 24 + 30
+    for r in rows:
+        d.rounded_rectangle([M + 40, py + int(lh * 0.32), M + 40 + 14, py + int(lh * 0.32) + 14], radius=4, fill=accent)
+        for line in r:
+            d.text((M + 40 + 34, py), line, font=pf, fill=FG)
+            py += lh
+        py += 22
+    d.line([(M, foot_top), (W - M, foot_top)], fill=LINE, width=2)
+    d.text((M, H - 150), c["read"], font=font(600, 32), fill=FG)
     d.text((M, H - 104), "www.PeriodTrader.com/blog", font=font(800, 36), fill=GOOD)
-    tag = "EN · ES"
     tf2 = font(600, 26)
-    d.text((W - M - d.textlength(tag, font=tf2), H - 100), tag, font=tf2, fill=MUTED)
-    p = out_dir / "card.png"
+    d.text((W - M - d.textlength(c["tag"], font=tf2), H - 100), c["tag"], font=tf2, fill=MUTED)
+    p = out_dir / ("card.png" if lang == "en" else "card-es.png")
     im.save(p, optimize=True)
-    out.append(p)
+    return p
+
+
+def render(meta: dict, out_dir: Path) -> list[Path]:
+    accent, label = CAT[meta["category"]]
+    out = []
+    # ---- 1080x1350 feed cards (card-es.png Spanish = first slide, card.png English = second)
+    for lang in ("es", "en"):
+        out.append(feed_card(meta, out_dir, lang, accent, LABEL_ES[meta["category"]] if lang == "es" else label))
 
     # ---- 1200x630 link previews (og.png English, og-es.png Spanish)
     for lang in ("en", "es"):

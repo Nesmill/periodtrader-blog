@@ -6,7 +6,10 @@
   python tools/share.py share <slug> --dry-run
 
 posts/<slug>/social.json (written with the post):
-  {"x": "...", "threads": "...", "ig": "...", "discord": "..."}
+  {"x_es": "...", "threads_es": "...", "ig_es": "...", "ig": "...", "discord": "..."}
+Spanish first (Nestor, Dec 7 2026): X and Threads get the Spanish caption, Instagram the Spanish caption followed
+by the English one; every post carries two slides, card-es.png first and card.png (English) second. Discord stays
+the Spanish announcement. "x" and "threads" (English) are no longer posted and may be omitted.
 
 Rules (Nestor's social rules + blog exception):
   - every caption: "Comment TRADER" CTA, "Not financial advice", and the address
@@ -34,7 +37,15 @@ RAW = "https://raw.githubusercontent.com/Nesmill/periodtrader-blog/main"
 SITE = "https://periodtrader.com"
 ANNOUNCEMENTS = "1557786226671620139"
 BRAND_GREEN = 0x3DDC97
-LIMITS = {"x": 280, "threads": 500, "ig": 2200, "discord": 1500}
+LIMITS = {"x": 280, "threads": 500, "ig": 2200, "discord": 1500, "x_es": 280, "threads_es": 500, "ig_es": 1100}
+KEYS = ("x_es", "threads_es", "ig_es", "ig", "discord")   # what a post must carry
+SPANISH = ("x_es", "threads_es", "ig_es", "discord")
+IG_SEP = "\n\n· · ·\n\nEnglish:\n"
+
+
+def ig_caption(texts: dict) -> str:
+    return texts["ig_es"].strip() + IG_SEP + texts["ig"].strip()
+
 URL_RE = re.compile(r"(?i)\b(?:https?://)?(?:www\.)?[a-z0-9-]+\.(?:com|app|site|net|org|io|co|ly|gg|me|ai)\b\S*")
 
 
@@ -50,7 +61,7 @@ def validate(slug: str, texts: dict) -> list[str]:
     errs = []
     allowed = {"www.periodtrader.com", f"www.periodtrader.com/blog/{slug}", "www.periodtrader.com/blog",
                f"www.periodtrader.com/blog/{slug}?lang=es", "www.periodtrader.com/blog?lang=es"}
-    for k in ("x", "threads", "ig", "discord"):
+    for k in KEYS + tuple(k for k in ("x", "threads") if k in texts):
         s = texts.get(k)
         if not isinstance(s, str) or not s.strip():
             errs.append(f"{k}: missing")
@@ -60,37 +71,41 @@ def validate(slug: str, texts: dict) -> list[str]:
             errs.append(f"{k}: links not allowed {bad}")
         if "www.periodtrader.com" not in s.lower():
             errs.append(f"{k}: missing www.PeriodTrader.com address")
-        if k == "discord":  # Discord announcement is the Spanish edition (Nestor, Oct 20 2026)
+        if k in SPANISH:  # Spanish captions (Discord since Oct 20 2026; X/Threads/IG since Dec 7 2026)
             if not re.search(r"(?i)no es asesor[ií]a financiera", s):
-                errs.append("discord: missing 'No es asesoría financiera'")
+                errs.append(f"{k}: missing 'No es asesoría financiera'")
             if not re.search(r"(?i)comenta\W+TRADER", s):
-                errs.append("discord: missing 'Comenta TRADER' call to action")
-            if f"periodtrader.com/blog/{slug}?lang=es" not in s.lower():
-                errs.append("discord: must link the Spanish page (www.PeriodTrader.com/blog/<slug>?lang=es)")
+                errs.append(f"{k}: missing 'Comenta TRADER' call to action")
+            if k != "ig_es" and f"periodtrader.com/blog/{slug}?lang=es" not in s.lower():
+                errs.append(f"{k}: must link the Spanish page (www.PeriodTrader.com/blog/<slug>?lang=es)")
+            if re.search(r"(?i)\bnot financial advice\b|\bcomment\W+TRADER\b", s):
+                errs.append(f"{k}: English boilerplate in a Spanish caption")
             for pat in (r"pod[eé]s", r"ten[eé]s", r"sos", r"quer[eé]s", r"mir[aá]"):
                 if re.search(pat, s.lower()):
-                    errs.append("discord: voseo, use tuteo")
+                    errs.append(f"{k}: voseo, use tuteo")
         else:
             if "Not financial advice" not in s:
                 errs.append(f"{k}: missing 'Not financial advice'")
             if not re.search(r"(?i)comment\W+TRADER", s):
                 errs.append(f"{k}: missing 'Comment TRADER' call to action")
-        for w in ("Claude", "AI"):
+        for w in ("Claude", "AI") + (("IA",) if k in SPANISH and k != "discord" else ()):
             if re.search(rf"(?<![#\w]){w}\b", s):
                 errs.append(f"{k}: '{w}' must be a hashtag (#{w})")
         if "<" in s or ">" in s:
             errs.append(f"{k}: angle brackets")
-        n = x_weight(s) if k == "x" else len(s)
+        n = x_weight(s) if k in ("x", "x_es") else len(s)
         if n > LIMITS[k]:
             errs.append(f"{k}: too long {n}/{LIMITS[k]}")
-    if isinstance(texts.get("threads"), str):
-        tags = re.findall(r"(?<![\w&])#\w+", texts["threads"])
-        if len(tags) > 1:
-            errs.append(f"threads: {len(tags)} hashtags (max 1)")
-    if isinstance(texts.get("x"), str) and f"periodtrader.com/blog/{slug}" not in texts["x"].lower():
-        errs.append("x: should link the post (www.PeriodTrader.com/blog/<slug>)")
-    if isinstance(texts.get("threads"), str) and f"periodtrader.com/blog/{slug}" not in texts["threads"].lower():
-        errs.append("threads: should link the post (www.PeriodTrader.com/blog/<slug>)")
+    for k in ("threads", "threads_es"):
+        if isinstance(texts.get(k), str):
+            tags = re.findall(r"(?<![\w&])#\w+", texts[k])
+            if len(tags) > 1:
+                errs.append(f"{k}: {len(tags)} hashtags (max 1)")
+    for k in ("x", "threads"):
+        if isinstance(texts.get(k), str) and f"periodtrader.com/blog/{slug}" not in texts[k].lower():
+            errs.append(f"{k}: should link the post (www.PeriodTrader.com/blog/<slug>)")
+    if all(isinstance(texts.get(k), str) for k in ("ig_es", "ig")) and len(ig_caption(texts)) > LIMITS["ig"]:
+        errs.append(f"ig_es + ig: combined Instagram caption too long {len(ig_caption(texts))}/{LIMITS['ig']}")
     return errs
 
 
@@ -117,14 +132,14 @@ def save_shared(p: Path, shared: dict) -> None:
     p.write_text(json.dumps(shared, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def buffer_post(m, org, service: str, text: str, image_url: str, alt: str) -> dict:
+def buffer_post(m, org, service: str, text: str, image_urls: list, alt: str) -> dict:
     chans = [c for c in m.call("list_channels", {"organizationId": org})
              if not c.get("isDisconnected") and not c.get("isLocked")]
     ch = next((c for c in chans if c["service"] == service), None)
     if not ch:
         raise RuntimeError(f"no connected Buffer channel for {service}")
     args = {"channelId": ch["id"], "schedulingType": "automatic", "text": text, "mode": "shareNow",
-            "assets": [{"image": {"url": image_url, "metadata": {"altText": alt}}}]}
+            "assets": [{"image": {"url": u, "metadata": {"altText": alt}}} for u in image_urls]}
     if service == "instagram":
         args["metadata"] = {"instagram": {"type": "post", "shouldShareToFeed": True}}
     p = m.call("create_post", args)
@@ -151,9 +166,9 @@ def discord_payload(meta: dict, texts: dict, url_es: str, og_es: str) -> dict:
 def cmd_check(a) -> int:
     _, _, texts, _, _ = load(a.slug)
     errs = validate(a.slug, texts)
-    for k in ("x", "threads", "ig", "discord"):
+    for k in KEYS:
         s = texts.get(k) or ""
-        print(f"{k:8} {(x_weight(s) if k == 'x' else len(s)):5d}/{LIMITS[k]}")
+        print(f"{k:10} {(x_weight(s) if k == 'x_es' else len(s)):5d}/{LIMITS[k]}")
     for e in errs:
         print("FAIL ", e)
     print("PASS" if not errs else f"{len(errs)} problem(s)")
@@ -170,17 +185,21 @@ def cmd_share(a) -> int:
         return 1
     post_url = f"{SITE}/blog/{a.slug}"
     card = f"{RAW}/posts/{a.slug}/card.png"
+    card_es = f"{RAW}/posts/{a.slug}/card-es.png"
+    slides = [card_es, card]   # Spanish slide first, swipe to English
+    send = {"x": texts["x_es"], "threads": texts["threads_es"], "ig": ig_caption(texts)}
     og = f"{RAW}/posts/{a.slug}/og.png"
     og_es = f"{RAW}/posts/{a.slug}/og-es.png"
     post_url_es = f"{post_url}?lang=es"
     # The link and the image must be live before anything is shared.
-    for u in (post_url, post_url_es, card, og, og_es):
+    for u in (post_url, post_url_es, card_es, card, og, og_es):
         if not http_ok(u):
             print(f"REFUSED: {u} is not serving 200 yet")
             return 2
-    alt = f"Period Trader blog card: {meta['title']['en']}"
+    alt = f"Tarjeta del blog de Period Trader: {meta['title']['es']}"
     if a.dry_run:
-        print(json.dumps({"post": post_url, "card": card, "texts": texts, "already": list(shared)}, indent=2))
+        print(json.dumps({"post": post_url_es, "slides": slides, "send": send, "discord": texts["discord"],
+                          "already": list(shared)}, ensure_ascii=False, indent=2))
         return 0
 
     sys.path.insert(0, str(SOCIAL))
@@ -206,7 +225,7 @@ def cmd_share(a) -> int:
             print(f"{key}: SKIPPED (buffer unavailable)")
             continue
         try:
-            res = buffer_post(m, org, service, texts[key], card, alt)
+            res = buffer_post(m, org, service, send[key], slides, alt)
             shared[key] = {**res, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
             save_shared(shared_p, shared)
             print(f"{key}: accepted {res['id']} {res['status']}")
