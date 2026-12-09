@@ -4,5 +4,25 @@
     "channel": "1557786226671620139",
     "url": "https://discord.com/channels/1550139229055483924/1557786226671620139/1580223681487970486",
     "at": "2026-12-09T10:04:43-0400"
+  },
+  "x": {
+    "id": "6b196027a78ff24845892608",
+    "status": "sent",
+    "channel": "67a10ab245334f21f2b05228",
+    "at": "2026-12-09T10:05:28-0400",
+    "externalLink": "https://x.com/1882086254725980160/status/2130665134854926621"
+  },
+  "threads": {
+    "id": "6b19602bfeec3c12134f952b",
+    "status": "sent",
+    "channel": "677872c24697c1deff389569",
+    "at": "2026-12-09T10:05:40-0400",
+    "externalLink": "https://www.threads.com/@periodtrader/post/DguwOH0lFt_"
+  },
+  "ig": {
+    "id": "6b19603651d9b0f27b3ee33d",
+    "status": "sending",
+    "channel": "677e8d104697c1deffc293f3",
+    "at": "2026-12-09T10:05:51-0400"
   }
 }
