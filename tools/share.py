@@ -217,9 +217,15 @@ def cmd_share(a) -> int:
         buffer_err = str(e)[:300]
         print(f"buffer: FAILED {buffer_err}")
     for key, service in (("x", "twitter"), ("threads", "threads"), ("ig", "instagram")):
-        if key in shared:
+        if key in shared and shared[key].get("status") != "error":
             print(f"{key}: already shared ({shared[key].get('id')}), skipping")
             continue
+        prev_errors = []
+        if key in shared:  # Buffer marked the earlier attempt 'error' (never published): retry it
+            prev = shared[key]
+            prev_errors = prev.get("previous_errors", []) + [
+                {k: prev.get(k) for k in ("id", "at", "error")}]
+            print(f"{key}: previous attempt {prev.get('id')} errored, retrying")
         if buffer_err is not None:
             failures.append(f"{key}: buffer unavailable: {buffer_err}")
             print(f"{key}: SKIPPED (buffer unavailable)")
@@ -227,6 +233,8 @@ def cmd_share(a) -> int:
         try:
             res = buffer_post(m, org, service, send[key], slides, alt)
             shared[key] = {**res, "at": time.strftime("%Y-%m-%dT%H:%M:%S%z")}
+            if prev_errors:
+                shared[key]["previous_errors"] = prev_errors
             save_shared(shared_p, shared)
             print(f"{key}: accepted {res['id']} {res['status']}")
         except Exception as e:  # noqa: BLE001
