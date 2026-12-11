@@ -1,0 +1,40 @@
+{
+  "slug": "prop-bots-tested-size-enter-now",
+  "date": "2026-12-11",
+  "category": "product",
+  "title": {
+    "en": "Prop Bots at Their Tested Size, ENTER NOW for Browser Bots and Research on More Perpetuals",
+    "es": "Bots de fondeo con su tamaño probado, ENTRAR AHORA y investigación en más perpetuos"
+  },
+  "summary": {
+    "en": "Prop research bots now deploy the #1 setup with all its rules and the contract size that tested best. Browser bots make one order attempt per signal and offer ENTER NOW after a miss. Crypto research covers more perpetuals with the live bot's 25% cap: 1.1.431 to 1.1.447.",
+    "es": "Los bots de fondeo ahora despliegan la configuración n.º 1 con todas sus reglas y el tamaño en contratos que mejor resultó. Los bots de navegador hacen un intento de orden por señal y ofrecen ENTRAR AHORA. La investigación de cripto cubre más perpetuos con el límite del 25%."
+  },
+  "tags": [
+    "product-update",
+    "prop-firms",
+    "browser-bots",
+    "strategy-research",
+    "hyperliquid",
+    "periodtrader-exchange"
+  ],
+  "covers": [
+    "v1.1.431",
+    "v1.1.432",
+    "v1.1.433",
+    "v1.1.434",
+    "v1.1.435",
+    "v1.1.436",
+    "v1.1.437",
+    "v1.1.438",
+    "v1.1.439",
+    "v1.1.440",
+    "v1.1.441",
+    "v1.1.442",
+    "v1.1.443",
+    "v1.1.444",
+    "v1.1.445",
+    "v1.1.446",
+    "v1.1.447"
+  ]
+}
