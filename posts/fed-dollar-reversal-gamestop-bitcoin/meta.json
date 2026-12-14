@@ -1,0 +1,35 @@
+{
+  "slug": "fed-dollar-reversal-gamestop-bitcoin",
+  "date": "2026-12-14",
+  "category": "news",
+  "tags": [
+    "forex",
+    "bitcoin",
+    "stocks",
+    "inflation"
+  ],
+  "title": {
+    "en": "The Fed Raised Rates. Where Did the Dollar’s Rally Go?",
+    "es": "La Fed subió las tasas. ¿Qué pasó con el repunte del dólar?"
+  },
+  "summary": {
+    "en": "The dollar gave back its Fed rally. GameStop disclosed an earlier bitcoin sale. November inflation data arrived after the vote.",
+    "es": "El dólar perdió lo ganado tras el anuncio de la Fed. GameStop reveló una venta anterior de bitcoin. El IPC de noviembre llegó después de la votación."
+  },
+  "card": {
+    "hook": {
+      "en": "Fed +25 bp. Dollar rally gone?",
+      "es": "Fed +25 pb. ¿Y el dólar?"
+    },
+    "points": {
+      "en": [
+        "Mark the jump at 2 p.m. ET.",
+        "Compare it with the close."
+      ],
+      "es": [
+        "Marca el salto de las 2 p. m. ET.",
+        "Compáralo con el cierre."
+      ]
+    }
+  }
+}
