@@ -1,0 +1,28 @@
+{
+  "x": {
+    "id": "6b1feaabfd461260c4b695c7",
+    "status": "sent",
+    "channel": "67a10ab245334f21f2b05228",
+    "at": "2026-12-14T09:10:06-0400",
+    "externalLink": "https://x.com/1882086254725980160/status/2132463135093035220"
+  },
+  "threads": {
+    "id": "6b1feab126d8de61c58bb071",
+    "status": "sent",
+    "channel": "677872c24697c1deff389569",
+    "at": "2026-12-14T09:10:19-0400",
+    "externalLink": "https://www.threads.com/@periodtrader/post/Dg7h3kcG_3T"
+  },
+  "ig": {
+    "id": "6b1feabdaefa242d337df637",
+    "status": "sending",
+    "channel": "677e8d104697c1deffc293f3",
+    "at": "2026-12-14T09:10:30-0400"
+  },
+  "discord": {
+    "id": "1582021977391104013",
+    "channel": "1557786226671620139",
+    "url": "https://discord.com/channels/1550139229055483924/1557786226671620139/1582021977391104013",
+    "at": "2026-12-14T09:10:31-0400"
+  }
+}
