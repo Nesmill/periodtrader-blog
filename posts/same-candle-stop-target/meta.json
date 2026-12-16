@@ -1,0 +1,21 @@
+{
+  "slug": "same-candle-stop-target",
+  "date": "2026-12-16",
+  "category": "education",
+  "title": {
+    "en": "Same Candle, Opposite Result — When the Stop and Target Both Get Touched",
+    "es": "Misma vela, resultado opuesto — cuando el precio toca el stop y el objetivo"
+  },
+  "summary": {
+    "en": "The same candle can show a hypothetical +2R or −1R trade. Learn to spot ambiguous exits and test how much the order of those exits changes a backtest.",
+    "es": "Una misma vela puede dejar una operación hipotética en +2R o −1R. Aprende a detectar salidas ambiguas y a medir cuánto cambia el backtest según cuál nivel se toque primero."
+  },
+  "tags": ["backtesting", "stop-loss", "ohlc", "order-execution"],
+  "card": {
+    "hook": {"en": "Same candle, opposite result", "es": "Misma vela, resultado opuesto"},
+    "points": {
+      "en": ["Mark the stop and target on the same candle.", "Compare the two scenarios: hypothetical +2R vs. −1R."],
+      "es": ["Marca el stop y el objetivo en la misma vela.", "Compara los dos escenarios: +2R o −1R hipotéticos."]
+    }
+  }
+}
