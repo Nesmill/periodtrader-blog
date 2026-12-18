@@ -2,6 +2,40 @@
   "version": 1,
   "posts": [
     {
+      "slug": "cloud-research-before-live",
+      "date": "2026-12-18",
+      "category": "product",
+      "title": {
+        "en": "Your Cloud Backtest Found a Winner. Is It Ready for Live Trading?",
+        "es": "Tu backtest en la nube encontró un ganador. ¿Está listo para operar en vivo?"
+      },
+      "summary": {
+        "en": "Review an eligible cloud result from Windows before authorizing live trading. See what happens when a result fails the checks or you stop new entries.",
+        "es": "Revisa desde Windows un resultado apto de la nube antes de autorizar operaciones reales. Descubre qué pasa si no supera los controles o si detienes nuevas entradas."
+      },
+      "tags": [
+        "product-update",
+        "cloud-research",
+        "deployment-rules",
+        "risk-management"
+      ],
+      "readMinutes": {
+        "en": 4,
+        "es": 4
+      },
+      "covers": [
+        "v1.1.448",
+        "v1.1.449",
+        "v1.1.450",
+        "v1.1.451",
+        "v1.1.452",
+        "v1.1.453",
+        "v1.1.454",
+        "v1.1.455"
+      ],
+      "og": true
+    },
+    {
       "slug": "same-candle-stop-target",
       "date": "2026-12-16",
       "category": "education",
