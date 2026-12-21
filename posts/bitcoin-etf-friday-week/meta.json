@@ -1,0 +1,21 @@
+{
+  "slug": "bitcoin-etf-friday-week",
+  "date": "2026-12-21",
+  "category": "news",
+  "title": {
+    "en": "Bitcoin ETF Flows Flipped Friday. The Week Still Saw $902M in Outflows",
+    "es": "Volvió el dinero a los ETF de bitcoin. La semana dejó salidas por US$902M"
+  },
+  "summary": {
+    "en": "U.S. spot bitcoin ETFs took in $12.6 million on Friday but lost $902.4 million in net flows for the week. The yen weakened after a Bank of Japan rate hike, while the S&P 500 rose even as Micron fell.",
+    "es": "Los ETF al contado de bitcoin en EE. UU. recibieron US$12.6 millones netos el viernes, pero registraron salidas netas de US$902.4 millones en la semana. El yen se debilitó tras el alza de tasas de Japón y el S&P 500 subió mientras Micron cayó."
+  },
+  "tags": ["market-recap", "bitcoin-etfs", "yen", "stocks", "market-data"],
+  "card": {
+    "hook": {"en": "Friday Inflow, Weekly Outflow", "es": "Entradas el viernes, salidas semanales"},
+    "points": {
+      "en": ["Bitcoin ETF flows: +$12.6M Friday, −$902.4M for the week.", "Separate Japan’s rate hike from the yen’s reaction."],
+      "es": ["Flujos de ETF de bitcoin: +US$12.6M el viernes, −US$902.4M en la semana.", "Separa el alza de tasas en Japón de la reacción del yen."]
+    }
+  }
+}
