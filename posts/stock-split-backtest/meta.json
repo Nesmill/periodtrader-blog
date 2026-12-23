@@ -1,0 +1,21 @@
+{
+  "slug": "stock-split-backtest",
+  "date": "2026-12-23",
+  "category": "education",
+  "title": {
+    "en": "Down 90% Overnight or Just a Stock Split? How Raw Prices Fool a Backtest",
+    "es": "¿Cayó 90% en una noche o fue un split? Así engaña el precio sin ajustar a un backtest"
+  },
+  "summary": {
+    "en": "Nvidia's quoted price went from $1,208.88 to $121.79 across its 2024 split, yet the stock rose 0.7%. See how unadjusted prices create losses, signals and stops that never existed, and how to check your data.",
+    "es": "El precio de Nvidia pasó de US$1,208.88 a US$121.79 con el split de 2024, pero la acción subió 0.7%. Mira cómo los precios sin ajustar crean pérdidas, señales y stops que nunca existieron, y cómo revisar tus datos."
+  },
+  "tags": ["backtesting", "stock-splits", "stocks", "market-data"],
+  "card": {
+    "hook": {"en": "Down 90%, or just a stock split?", "es": "¿Cayó 90% o fue un split?"},
+    "points": {
+      "en": ["Nvidia, June 2024: from $1,208.88 to $121.79 on screen. Adjusted for the 10-for-1 split: +0.7%.", "List every huge overnight move in your data and match it to a split."],
+      "es": ["Nvidia, junio de 2024: de US$1,208.88 a US$121.79 en pantalla. Ajustada por el split 10 por 1: +0.7%.", "Haz una lista de los saltos enormes entre sesiones y compáralos con los splits."]
+    }
+  }
+}
