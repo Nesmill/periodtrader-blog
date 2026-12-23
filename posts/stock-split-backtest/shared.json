@@ -1,0 +1,29 @@
+{
+  "x": {
+    "status": "sent",
+    "provider": "zernio",
+    "at": "2026-12-23T09:16:01-0400",
+    "id": "6b2bc993012d5320a72e05a1",
+    "externalLink": "https://twitter.com/i/web/status/2135726142401257853"
+  },
+  "threads": {
+    "status": "sent",
+    "provider": "zernio",
+    "at": "2026-12-23T09:16:06-0400",
+    "id": "6b2bc998c6d747f7f33d4083",
+    "externalLink": "https://www.threads.com/@periodtrader/post/DhSttNlCtCQ"
+  },
+  "ig": {
+    "status": "sent",
+    "provider": "zernio",
+    "at": "2026-12-23T09:16:46-0400",
+    "id": "6b2bc9bf85d5c73fa79c3c5e",
+    "externalLink": "https://www.instagram.com/p/DhStycKiKdu/"
+  },
+  "discord": {
+    "id": "1585285153146536149",
+    "channel": "1557786226671620139",
+    "url": "https://discord.com/channels/1550139229055483924/1557786226671620139/1585285153146536149",
+    "at": "2026-12-23T09:17:13-0400"
+  }
+}
