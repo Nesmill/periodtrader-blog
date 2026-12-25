@@ -2,6 +2,40 @@
   "version": 1,
   "posts": [
     {
+      "slug": "minimum-order-real-risk",
+      "date": "2026-12-25",
+      "category": "product",
+      "title": {
+        "en": "The $10 Minimum Order: Why a 0.1% Risk Setting Can Really Risk 0.42%",
+        "es": "La orden mínima de $10: por qué tu 0.1% de riesgo puede ser 0.42%"
+      },
+      "summary": {
+        "en": "On a hypothetical $100 account, a $10 minimum order can turn a 0.1% risk setting into 0.42%. See the arithmetic, what Period Trader now shows on the bot's card, and the new demo account.",
+        "es": "En una cuenta hipotética de $100, una orden mínima de $10 puede convertir un riesgo de 0.1% en 0.42%. Mira el cálculo, lo que Period Trader muestra ahora en la tarjeta del bot y la nueva cuenta demo."
+      },
+      "tags": [
+        "product-update",
+        "position-sizing",
+        "live-trials",
+        "demo-account",
+        "risk-management"
+      ],
+      "readMinutes": {
+        "en": 5,
+        "es": 6
+      },
+      "covers": [
+        "v1.1.456",
+        "v1.1.457",
+        "v1.1.458",
+        "v1.1.459",
+        "v1.1.460",
+        "v1.1.461",
+        "v1.1.462"
+      ],
+      "og": true
+    },
+    {
       "slug": "stock-split-backtest",
       "date": "2026-12-23",
       "category": "education",
