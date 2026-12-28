@@ -1,0 +1,21 @@
+{
+  "slug": "stop-loss-holiday-gap",
+  "date": "2026-12-28",
+  "category": "news",
+  "title": {
+    "en": "Your Stop Is at −2%. What If the Stock Reopens at −4.4%?",
+    "es": "Tu stop está a −2%. ¿Y si la acción reabre a −4.4%?"
+  },
+  "summary": {
+    "en": "Wall Street's regular session closed for 92.5 hours over Christmas. In that time Coinbase was hacked and the yen fell to its weakest since late July. See what a gap does to a stop, with a hypothetical example.",
+    "es": "La sesión regular de Wall Street cerró 92.5 horas por Navidad. En ese tiempo hackearon a Coinbase y el yen cayó a su nivel más débil desde fines de julio. Mira qué le hace un salto de precio a tu stop, con un ejemplo hipotético."
+  },
+  "tags": ["market-recap", "stop-loss", "price-gaps", "forex", "coinbase", "risk-management"],
+  "card": {
+    "hook": {"en": "Stop at −2%. What if it reopens at −4.4%?", "es": "Stop a −2%. ¿Y si reabre a −4.4%?"},
+    "points": {
+      "en": ["Hypothetical: a trade sized to lose $100 at a −2% stop loses $220 if the first fill is at −4.4%.", "Before the New Year's close, size the trade for the gap, not only for the stop."],
+      "es": ["Hipotético: una operación que arriesga $100 con un stop a −2% pierde $220 si se ejecuta a −4.4%.", "Antes del cierre de Año Nuevo, calcula el tamaño para el salto, no solo para el stop."]
+    }
+  }
+}
