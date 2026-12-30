@@ -2,6 +2,32 @@
   "version": 1,
   "posts": [
     {
+      "slug": "spread-widens-news-5pm",
+      "date": "2026-12-30",
+      "category": "education",
+      "title": {
+        "en": "EUR/USD's Spread Hit 3.4 Pips on Inflation Data. After 5 p.m. It Reached 5.5",
+        "es": "El spread del EUR/USD llegó a 3.4 pips con la inflación. Después de las 5 p.m. tocó 5.5"
+      },
+      "summary": {
+        "en": "We measured one broker's quotes on December 10, 2026. The inflation release widened the EUR/USD spread for under two minutes, but the late New York session was worse. See how that can hit a stop your chart never touched.",
+        "es": "Medimos las cotizaciones de un bróker el 10 de diciembre de 2026. El dato de inflación abrió el spread del EUR/USD menos de dos minutos, pero el final del día en Nueva York fue peor. Mira cómo eso puede activar un stop que tu gráfico nunca tocó."
+      },
+      "tags": [
+        "spread",
+        "forex",
+        "stop-loss",
+        "trading-costs",
+        "backtesting",
+        "economic-data"
+      ],
+      "readMinutes": {
+        "en": 7,
+        "es": 8
+      },
+      "og": true
+    },
+    {
       "slug": "stop-loss-holiday-gap",
       "date": "2026-12-28",
       "category": "news",

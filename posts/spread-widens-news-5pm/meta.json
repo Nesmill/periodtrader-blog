@@ -1,0 +1,24 @@
+{
+  "slug": "spread-widens-news-5pm",
+  "date": "2026-12-30",
+  "category": "education",
+  "title": {
+    "en": "EUR/USD's Spread Hit 3.4 Pips on Inflation Data. After 5 p.m. It Reached 5.5",
+    "es": "El spread del EUR/USD llegó a 3.4 pips con la inflación. Después de las 5 p.m. tocó 5.5"
+  },
+  "summary": {
+    "en": "We measured one broker's quotes on December 10, 2026. The inflation release widened the EUR/USD spread for under two minutes, but the late New York session was worse. See how that can hit a stop your chart never touched.",
+    "es": "Medimos las cotizaciones de un bróker el 10 de diciembre de 2026. El dato de inflación abrió el spread del EUR/USD menos de dos minutos, pero el final del día en Nueva York fue peor. Mira cómo eso puede activar un stop que tu gráfico nunca tocó."
+  },
+  "tags": ["spread", "forex", "stop-loss", "trading-costs", "backtesting", "economic-data"],
+  "card": {
+    "hook": {
+      "en": "Spread: 3.4 pips on the news, 5.5 after 5 p.m.",
+      "es": "Spread: 3.4 pips con la noticia, 5.5 después de las 5 p.m."
+    },
+    "points": {
+      "en": ["EUR/USD at Exness, December 10, 2026, New York time. Normal that morning: 0.5 pips.", "Turn on the Ask line: a short's stop is checked against the ask, not the chart's bid."],
+      "es": ["EUR/USD en Exness, 10 de diciembre de 2026, hora de Nueva York. Lo normal esa mañana: 0.5 pips.", "Activa la línea Ask: el stop de una venta se revisa con el ask, no con el bid del gráfico."]
+    }
+  }
+}
