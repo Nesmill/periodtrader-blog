@@ -2,6 +2,42 @@
   "version": 1,
   "posts": [
     {
+      "slug": "live-trades-vs-backtest",
+      "date": "2027-01-01",
+      "category": "product",
+      "title": {
+        "en": "Your Bot's Backtest Won 55%. What If It Wins 3 of 10 Live?",
+        "es": "Tu bot ganó 55% en el backtest. ¿Y si en vivo gana 3 de 10?"
+      },
+      "summary": {
+        "en": "In a hypothetical example, a bot that still works wins 3 or fewer of its first 10 trades about one time in ten. See how many live trades it takes to tell, and how to read Period Trader's new chart of a backtest and its live trades.",
+        "es": "En un ejemplo hipotético, un bot que sigue funcionando gana 3 o menos de sus primeras 10 operaciones cerca de una vez de cada diez. Mira cuántas hacen falta para notarlo y cómo leer el nuevo gráfico del backtest y sus operaciones en vivo."
+      },
+      "tags": [
+        "product-update",
+        "backtesting",
+        "live-trading",
+        "sample-size",
+        "trailing-stop"
+      ],
+      "readMinutes": {
+        "en": 7,
+        "es": 7
+      },
+      "covers": [
+        "v1.1.463",
+        "v1.1.464",
+        "v1.1.466",
+        "v1.1.467",
+        "v1.1.468",
+        "v1.1.469",
+        "v1.1.470",
+        "v1.1.471",
+        "v1.1.472"
+      ],
+      "og": true
+    },
+    {
       "slug": "spread-widens-news-5pm",
       "date": "2026-12-30",
       "category": "education",

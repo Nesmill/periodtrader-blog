@@ -1,0 +1,25 @@
+{
+  "slug": "live-trades-vs-backtest",
+  "date": "2027-01-01",
+  "category": "product",
+  "title": {
+    "en": "Your Bot's Backtest Won 55%. What If It Wins 3 of 10 Live?",
+    "es": "Tu bot ganó 55% en el backtest. ¿Y si en vivo gana 3 de 10?"
+  },
+  "summary": {
+    "en": "In a hypothetical example, a bot that still works wins 3 or fewer of its first 10 trades about one time in ten. See how many live trades it takes to tell, and how to read Period Trader's new chart of a backtest and its live trades.",
+    "es": "En un ejemplo hipotético, un bot que sigue funcionando gana 3 o menos de sus primeras 10 operaciones cerca de una vez de cada diez. Mira cuántas hacen falta para notarlo y cómo leer el nuevo gráfico del backtest y sus operaciones en vivo."
+  },
+  "tags": ["product-update", "backtesting", "live-trading", "sample-size", "trailing-stop"],
+  "covers": ["v1.1.463", "v1.1.464", "v1.1.466", "v1.1.467", "v1.1.468", "v1.1.469", "v1.1.470", "v1.1.471", "v1.1.472"],
+  "card": {
+    "hook": {
+      "en": "Your bot's backtest won 55%. What if it wins 3 of 10 live?",
+      "es": "Tu bot ganó 55% en el backtest. ¿Y si en vivo gana 3 de 10?"
+    },
+    "points": {
+      "en": ["Hypothetical: a bot that still works starts this badly, or worse, about 1 time in 10.", "Count the closed live trades first. Under 20, it is too early to compare."],
+      "es": ["Hipotético: un bot que sigue funcionando empieza así de mal, o peor, cerca de 1 vez de cada 10.", "Cuenta primero las operaciones cerradas en vivo. Con menos de 20, es pronto para comparar."]
+    }
+  }
+}
